@@ -100,3 +100,7 @@ tests/                   pytest suite
   the pipeline to pick it up automatically.
 - **Bookmaker odds** are wired in as an optional feature (`BALLDONTLIE_API_KEY`),
   but the model trains and runs fully without them.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
