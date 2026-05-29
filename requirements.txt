@@ -1,0 +1,12 @@
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.5
+lightgbm>=4.3
+xgboost>=2.1
+requests>=2.32
+PyYAML>=6.0
+joblib>=1.4
+streamlit>=1.36
+plotly>=5.22
+pytest>=8.0

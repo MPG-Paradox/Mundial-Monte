@@ -1,0 +1,53 @@
+{
+  "active_cols": [
+    "elo_diff",
+    "elo_home_pre",
+    "elo_away_pre",
+    "form_ppg_home",
+    "form_gf_home",
+    "form_ga_home",
+    "form_ppg_away",
+    "form_gf_away",
+    "form_ga_away",
+    "form_ppg_diff",
+    "form_gf_diff",
+    "form_ga_diff",
+    "rest_home",
+    "rest_away",
+    "rest_diff",
+    "neutral",
+    "host_home",
+    "host_away",
+    "importance"
+  ],
+  "feature_cols": [
+    "elo_diff",
+    "elo_home_pre",
+    "elo_away_pre",
+    "form_ppg_home",
+    "form_gf_home",
+    "form_ga_home",
+    "form_ppg_away",
+    "form_gf_away",
+    "form_ga_away",
+    "form_ppg_diff",
+    "form_gf_diff",
+    "form_ga_diff",
+    "rest_home",
+    "rest_away",
+    "rest_diff",
+    "neutral",
+    "host_home",
+    "host_away",
+    "importance",
+    "mkt_p_home",
+    "mkt_p_draw",
+    "mkt_p_away"
+  ],
+  "rho": -0.05,
+  "weights": {
+    "clf": 0.25,
+    "score": 0.25,
+    "elo": 0.5
+  }
+}

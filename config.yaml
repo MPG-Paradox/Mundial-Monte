@@ -1,0 +1,62 @@
+# ============================================================
+# World Cup 2026 Prediction Model - central configuration
+# ============================================================
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: models
+
+# ---- Data sources (all free) ----
+sources:
+  # Historical international results: 45k+ matches since 1872 (CSV, no key).
+  history_results: https://raw.githubusercontent.com/martj42/international_results/master/results.csv
+  history_shootouts: https://raw.githubusercontent.com/martj42/international_results/master/shootouts.csv
+  # Official 2026 fixtures / groups (JSON, no key).
+  schedule_2026: https://raw.githubusercontent.com/openfootball/worldcup.json/master/2026/worldcup.json
+  # Live 2026 results / odds / xG (free tier, optional key via env BALLDONTLIE_API_KEY).
+  balldontlie_base: https://api.balldontlie.io/fifa/v1
+  # Fallback live source (free tier, key via env APIFOOTBALL_API_KEY).
+  apifootball_base: https://v3.football.api-sports.io
+
+# ---- Elo engine ----
+elo:
+  base_rating: 1500.0
+  k_factor: 40.0          # FIFA/World-Football-Elo style base K
+  home_advantage: 65.0    # rating points added to the home (non-neutral) side
+  # Match-importance multipliers applied to K (World-Football-Elo weights).
+  importance:
+    friendly: 1.0
+    qualifier: 2.5
+    nations_league: 2.5
+    confederation: 3.0
+    confederations_cup: 3.0
+    world_cup: 4.0
+    default: 1.5
+
+# ---- Feature engineering ----
+features:
+  form_window: 10          # rolling matches used for form features
+  form_halflife: 5         # exponential weighting half-life (matches)
+  min_history_year: 1990   # ignore very old matches for training the ensemble
+
+# ---- Model ----
+model:
+  max_goals: 10            # truncation for the Dixon-Coles scoreline matrix
+  calibration: isotonic    # isotonic | sigmoid
+  random_state: 42
+  # If the ensemble does not beat baselines in backtest, fall back automatically.
+  baseline_gate: true
+
+# ---- Simulation ----
+simulation:
+  n_sims: 50000
+  seed: 12345
+  # Probability a knockout tie goes to the stronger side on penalties is modelled
+  # as a logistic function of the Elo gap; coin-flip-ish when evenly matched.
+  penalty_elo_scale: 200.0
+
+# ---- Tournament ----
+tournament:
+  host_nations: [USA, Canada, Mexico]
+  year: 2026
