@@ -8,3 +8,9 @@ models/*.joblib
 .pytest_cache/
 .DS_Store
 *.log
+
+# Secrets — never commit API keys / tokens
+.env
+.env.*
+*.key
+secrets.*
